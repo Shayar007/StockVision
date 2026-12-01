@@ -1,282 +1,259 @@
-\# StockVision — AI-Powered Stock Market Direction Prediction
+# 📈 StockVision
 
+### AI-Powered Stock Market Direction Prediction using Machine Learning
 
+\<p align="center">   \<strong>Predicting market direction using Support Vector Machines and technical indicators.\</strong> \</p>
 
-StockVision is a machine learning project that uses a Support Vector Machine (SVM) with an RBF kernel to predict the next trading day's stock price direction (UP or DOWN).
+\<p align="center">   \<img src="[https://img.shields.io/badge/Python-3.9+-blue?logo=python&logoColor=white](https://img.shields.io/badge/Python-3.9+-blue?logo=python\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/Machine%20Learning-SVM-orange](https://img.shields.io/badge/Machine%20Learning-SVM-orange)" />   \<img src="[https://img.shields.io/badge/Framework-Streamlit-red?logo=streamlit](https://img.shields.io/badge/Framework-Streamlit-red?logo=streamlit)" />   \<img src="[https://img.shields.io/badge/Data-Yahoo%20Finance-purple](https://img.shields.io/badge/Data-Yahoo%20Finance-purple)" />   \<img src="[https://img.shields.io/badge/Status-Prototype-success](https://img.shields.io/badge/Status-Prototype-success)" /> \</p>
 
+---
 
+## 🚀 Overview
 
-It retrieves historical market data from Yahoo Finance, calculates technical indicators, evaluates the model using chronological train-test splitting, and displays results through an interactive Streamlit dashboard.
+**StockVision** is an interactive machine learning application designed to analyze historical stock market data and predict the next trading day's price direction — **UP or DOWN**.
 
+The project combines financial data retrieval, technical indicator engineering, machine learning, and interactive visualization into a single dashboard.
 
+It uses a **Support Vector Machine (SVM) with an RBF kernel** to classify stock market direction based on historical price and volume patterns.
 
-\## Features
+The application retrieves market data from Yahoo Finance and provides users with an interactive interface to explore stock performance, model predictions, technical indicators, and classification results.
 
+## 🖥️ Dashboard Preview
 
+\<!-- Add your dashboard screenshot at assets/dashboard.png -->
 
-\- Historical stock market data using Yahoo Finance
+\<p align="center">   \<img src="assets/dashboard.png" alt="StockVision Interactive Dashboard" width="100%" /> \</p>
 
-\- Interactive stock selection:
+*Interactive dashboard showing stock market overview, historical prices, SVM predictions, and model evaluation.*
 
-&#x20; - RELIANCE.NS
+## ✨ Key Features
 
-&#x20; - TCS.NS
+| Feature                 | Description                                                |
+| ----------------------- | ---------------------------------------------------------- |
+| 📊 Market Overview      | Latest closing price, day high, day low and trading volume |
+| 📈 Historical Analysis  | Interactive stock price visualization                      |
+| 🤖 ML Prediction        | UP/DOWN classification using SVM                           |
+| 🧠 Model Evaluation     | Accuracy, confusion matrix and classification report       |
+| 📉 Technical Indicators | Returns, moving averages and volatility                    |
+| 🔄 Multiple Stocks      | Supports five NSE-listed stocks                            |
+| 📥 Data Export          | Download historical market data as CSV                     |
 
-&#x20; - INFY.NS
+### Supported Stocks
 
-&#x20; - HDFCBANK.NS
+- RELIANCE.NS — Reliance Industries
+- TCS.NS — Tata Consultancy Services
+- INFY.NS — Infosys
+- HDFCBANK.NS — HDFC Bank
+- ITC.NS — ITC Limited
 
-&#x20; - ITC.NS
+## 🛠️ Technology Stack
 
-\- Technical indicators:
+| Technology       | Purpose                               |
+| ---------------- | ------------------------------------- |
+| Python           | Core programming language             |
+| Pandas           | Data manipulation and analysis        |
+| NumPy            | Numerical computations                |
+| yfinance         | Historical stock market data          |
+| Scikit-learn     | Machine learning and model evaluation |
+| SVM (RBF Kernel) | Stock direction classification        |
+| Matplotlib       | Data visualization                    |
+| Seaborn          | Model evaluation visualization        |
+| Streamlit        | Interactive web dashboard             |
 
-&#x20; - Daily returns
-
-&#x20; - 5-day moving average
-
-&#x20; - 10-day moving average
-
-&#x20; - Rolling volatility
-
-&#x20; - High-low price range
-
-&#x20; - Open-close price difference
-
-&#x20; - Volume change
-
-\- SVM classifier with RBF kernel
-
-\- Chronological 80:20 train-test split
-
-\- Model evaluation using accuracy, confusion matrix and classification report
-
-\- Next-trading-day direction prediction
-
-\- Interactive Streamlit dashboard
-
-\- Historical price visualization and CSV data download
-
-
-
-\## Technology Stack
-
-
-
-\- Python
-
-\- Pandas and NumPy
-
-\- yfinance
-
-\- Scikit-learn
-
-\- Matplotlib and Seaborn
-
-\- Streamlit
-
-
-
-\## Project Structure
-
-
+## ⚙️ Machine Learning Workflow
 
 ```text
+Yahoo Finance
+      |
+      v
+Historical OHLCV Data
+      |
+      v
+Data Preprocessing
+      |
+      v
+Technical Feature Engineering
+      |
+      v
+Target Variable Creation
+      |
+      v
+Chronological Train-Test Split
+          80:20
+      |
+      v
+Feature Scaling
+      |
+      v
+SVM Classifier (RBF Kernel)
+      |
+      v
+Model Evaluation
+      |
+      v
+Next Trading Day Prediction
+      |
+      v
+Streamlit Dashboard
+```
 
-StockPricePrediction/
+### 1. Data Collection
 
+Historical stock market data is retrieved using Yahoo Finance.
+
+The dataset contains:
+
+- Open
+- High
+- Low
+- Close
+- Volume
+
+### 2. Feature Engineering
+
+The following technical features are generated:
+
+| Feature       | Description                                   |
+| ------------- | --------------------------------------------- |
+| Daily Return  | Daily percentage price change                 |
+| MA5           | Five-day moving average                       |
+| MA10          | Ten-day moving average                        |
+| Volatility    | Five-day rolling volatility                   |
+| High-Low      | Difference between daily high and low         |
+| Open-Close    | Difference between opening and closing prices |
+| Volume Change | Change in trading volume                      |
+
+### 3. Target Variable
+
+The classification target represents the next trading day's direction:
+
+- **UP (1):** Next closing price is higher than the current closing price.
+- **DOWN (0):** Next closing price is lower than or equal to the current closing price.
+
+### 4. Model Training
+
+The project uses a Scikit-learn Pipeline consisting of:
+
+1. StandardScaler for feature normalization.
+2. Support Vector Classifier (SVC) with an RBF kernel.
+
+### 5. Model Evaluation
+
+The dataset is divided chronologically:
+
+- Training dataset: 80%
+- Testing dataset: 20%
+
+The model is evaluated using:
+
+- Accuracy
+- Confusion Matrix
+- Precision
+- Recall
+- F1-score
+
+## 📊 Sample Model Performance
+
+**Example: RELIANCE.NS**
+
+| Evaluation Metric  | Result |
+| ------------------ | -----: |
+| Training Records   |    979 |
+| Testing Records    |    245 |
+| Test Accuracy      | 54.69% |
+| Example Prediction |     UP |
+
+*These values represent an example execution and may change with updated market data.*
+
+**Note:** The current accuracy is modest. This project is an experimental machine learning prototype, not a validated trading system.
+
+## 📁 Project Structure
+
+```text
+StockVision/
 │
-
-├── app.py                  # Interactive Streamlit dashboard
-
-├── data.py                 # Yahoo Finance data retrieval
-
-├── features.py             # Feature engineering and target creation
-
-├── model.py                # SVM model training and evaluation
-
+├── app.py                  # Streamlit dashboard
+├── data.py                 # Yahoo Finance data collection
+├── features.py             # Feature engineering
+├── model.py                # SVM model implementation
 ├── main.py                 # End-to-end ML pipeline
-
-├── test\_data.py            # Data download testing
-
+├── test_data.py            # Data download testing
+│
 ├── requirements.txt        # Python dependencies
-
-├── .gitignore              # Files excluded from Git
-
+├── .gitignore              # Git ignored files
 └── README.md               # Project documentation
-
 ```
 
+## 💻 Installation and Execution
 
+### Prerequisites
 
-\## Installation and Setup
+- Python 3.9 or above
+- Git
+- Internet connection
 
-
-
-\### 1. Clone the repository
-
-
+### Step 1: Clone the Repository
 
 ```bash
-
-git clone https://github.com/YOUR-USERNAME/StockVision.git
-
+git clone https://github.com/Shayar007/StockVision.git
 cd StockVision
-
 ```
 
-
-
-\### 2. Create a virtual environment
-
-
+### Step 2: Create Virtual Environment
 
 ```bash
-
 python -m venv venv
-
 ```
 
-
-
-Activate it on Windows PowerShell:
-
-
+Activate on Windows:
 
 ```powershell
-
-.\\venv\\Scripts\\Activate.ps1
-
+.\venv\Scripts\Activate.ps1
 ```
 
-
-
-\### 3. Install dependencies
-
-
+### Step 3: Install Dependencies
 
 ```bash
-
 pip install -r requirements.txt
-
 ```
 
-
-
-\### 4. Run the machine learning pipeline
-
-
+### Step 4: Run the ML Pipeline
 
 ```bash
-
 python main.py
-
 ```
 
-
-
-\### 5. Launch the dashboard
-
-
+### Step 5: Launch StockVision
 
 ```bash
-
 streamlit run app.py
-
 ```
 
+Open the local dashboard:
 
+`http://localhost:8501`
 
-Open the local URL displayed in your terminal, usually `http://localhost:8501`.
+## 🔮 Future Enhancements
 
+- Compare SVM against Random Forest, XGBoost and other ML algorithms.
+- Implement hyperparameter optimization.
+- Improve model evaluation with time-series cross-validation.
+- Add additional technical and macroeconomic indicators.
+- Implement historical strategy backtesting with transaction costs.
+- Deploy the dashboard to a cloud platform.
 
+## ⚠️ Disclaimer
 
-\## Machine Learning Methodology
+StockVision is an educational and experimental machine learning project.
 
+Predictions are based on historical market data and should not be considered financial advice or investment recommendations. The model does not guarantee future market performance.
 
+## 👨‍💻 Author
 
-1\. Historical OHLCV data is downloaded from Yahoo Finance.
+**Ayush Trivedi**
 
-2\. Technical indicators are calculated from historical market data.
+GitHub: [@Shayar007](https://github.com/Shayar007)
 
-3\. The target variable represents whether the next trading day's closing price is higher or lower than the current day's closing price.
+---
 
-4\. The dataset is divided chronologically into 80% training and 20% testing data.
-
-5\. A Scikit-learn Pipeline applies feature scaling followed by an SVM classifier using an RBF kernel.
-
-6\. The model is evaluated on the held-out test data.
-
-7\. A final model is trained on the available labeled historical data to generate the next-day direction estimate.
-
-
-
-\## Sample Model Results
-
-
-
-Example run for RELIANCE.NS:
-
-
-
-| Metric | Result |
-
-|---|---:|
-
-| Training records | 979 |
-
-| Testing records | 245 |
-
-| Test accuracy | 54.69% |
-
-| Example predicted direction | UP |
-
-
-
-Results may change as Yahoo Finance data changes or the model is retrained.
-
-
-
-\## Limitations
-
-
-
-\- Stock markets are affected by many factors that are not represented in this model.
-
-\- The model uses historical price and volume-derived features.
-
-\- A modest test accuracy does not establish a reliable trading strategy.
-
-\- The prediction is experimental and is not financial advice.
-
-\- Historical performance does not guarantee future results.
-
-
-
-\## Future Improvements
-
-
-
-\- Compare SVM with Random Forest, XGBoost and other classifiers.
-
-\- Add hyperparameter tuning and cross-validation.
-
-\- Evaluate precision, recall, F1-score and directional performance over multiple periods.
-
-\- Add transaction costs and a realistic backtesting framework.
-
-\- Introduce additional market and macroeconomic features.
-
-\- Deploy the dashboard to a cloud hosting platform.
-
-
-
-\## Author
-
-
-
-Developed as a Python and Machine Learning portfolio project.
-
-
-
-\*\*StockVision — Explore market direction with machine learning.\*\*
-
+\<p align="center">   \<strong>StockVision — Turning Historical Market Data into Machine Learning Insights.\</strong> \</p>
